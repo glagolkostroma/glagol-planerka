@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Планерка — Глаголь</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #243247;
+  line-height: 1.6;
+}
+header {
+  background: linear-gradient(135deg, #172b45, #315e82);
+  color: white;
+  padding: 70px 24px;
+  text-align: center;
+}
+h1 { font-size: 48px; margin: 12px 0; }
+h2 { margin-top: 35px; }
+.subtitle { font-size: 20px; }
+.tag {
+  display: inline-block;
+  padding: 6px 18px;
+  border: 1px solid #a5bfd5;
+  border-radius: 30px;
+  font-size: 13px;
+}
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+}
+.card h3 { color: #315e82; margin-top: 0; }
+.directions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.directions span {
+  background: #e0eaf3;
+  padding: 12px 20px;
+  border-radius: 10px;
+}
+.stage {
+  background: #e4f2e9;
+  padding: 24px;
+  border-radius: 16px;
+  margin-top: 30px;
+}
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  h1 { font-size: 36px; }
+  header { padding: 40px 20px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">ОБРАЗОВАТЕЛЬНЫЙ ЦЕНТР «ГЛАГОЛЬ»</span>
+  <h1>Планерка</h1>
+  <p class="subtitle">Единая система управления образовательным центром</p>
+  <p>От стратегических целей до ежедневных задач команды</p>
+</header>
+
+<main>
+  <h2>О проекте</h2>
+  <p>«Планерка» — цифровой управленческий помощник,
+  который разрабатывается для образовательного центра
+  «Глаголь» в Костроме. Цель проекта — объединить
+  планирование, управление командой и контроль результатов
+  в единой системе.</p>
+
+  <h2>Основные возможности</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Стратегия и цели</h3>
+      <p>Планирование развития центра и образовательных направлений.</p>
+    </div>
+    <div class="card">
+      <h3>Задачи и контроль</h3>
+      <p>Ответственные, сроки, приоритеты и контроль исполнения.</p>
+    </div>
+    <div class="card">
+      <h3>Планёрки</h3>
+      <p>Повестки, протоколы, решения и контроль договорённостей.</p>
+    </div>
+    <div class="card">
+      <h3>Маркетинг и набор</h3>
+      <p>Кампании, каналы продвижения и показатели эффективности.</p>
+    </div>
+    <div class="card">
+      <h3>Мероприятия</h3>
+      <p>Подготовка, организация и анализ результатов мероприятий.</p>
+    </div>
+    <div class="card">
+      <h3>Команда и развитие</h3>
+      <p>Распределение ролей, ответственность и развитие сотрудников.</p>
+    </div>
+  </div>
+
+  <h2>Образовательные направления</h2>
+  <div class="directions">
+    <span>Семейные классы</span>
+    <span>Английский язык</span>
+    <span>Китайский язык</span>
+    <span>Подготовка к школе</span>
+    <span>Самородки</span>
+  </div>
+
+  <h2>Три уровня управления</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Собственник</h3>
+      <p>Стратегические цели, общая картина, риски и ключевые решения.</p>
+    </div>
+    <div class="card">
+      <h3>Директор</h3>
+      <p>Операционное управление, распределение задач и контроль результатов.</p>
+    </div>
+    <div class="card">
+      <h3>Сотрудник</h3>
+      <p>Персональные задачи, ответственность и рабочие процессы.</p>
+    </div>
+  </div>
+
+  <section class="stage">
+    <h2>Статус разработки</h2>
+    <p><strong>Этап A — архитектура и документация.</strong></p>
+    <p>Настроена интеграция Cursor и GitHub.
+    Следующий этап — создание интерактивного учебного прототипа.</p>
+    <p>Данная страница представляет концепцию проекта.
+    Рабочие функции находятся в разработке.</p>
+  </section>
+</main>
+
+<footer>
+  Образовательный центр «Глаголь» · Кострома · 2026<br>
+  Учебный проект по вайб-кодингу
+</footer>
+</body>
+</html>
