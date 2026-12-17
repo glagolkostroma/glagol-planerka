@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Планёрка — Глаголь</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#workspace">К содержанию</a>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-plate"><img src="../assets/images/logo.webp" alt="Глаголь"></span>
+    <div>
+      <p class="eyebrow">Образовательный центр</p>
+      <p class="product">Планёрка</p>
+    </div>
+  </div>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Разделы</button>
+</header>
+<div class="shell">
+  <div class="side" id="site-nav">
+    <div class="side-brand">
+      <span class="logo-plate"><img src="../assets/images/logo.webp" alt="Глаголь"></span>
+      <p class="product">Планёрка</p>
+      <p class="side-note">Учебный прототип · V4</p>
+    </div>
+    <nav id="nav-links" aria-label="Разделы"></nav>
+  </div>
+  <main class="workspace" id="workspace">
+    <p class="note" id="demo-note"></p>
+    <header class="page-head">
+      <div>
+        <p class="eyebrow" id="crumb"></p>
+        <h1 id="heading">Обзор</h1>
+      </div>
+      <div class="toolbar" id="page-actions"></div>
+    </header>
+    <div id="view"></div>
+    <p class="foot" id="foot"></p>
+  </main>
+</div>
+<dialog id="modal"></dialog>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Подтверждение</h2>
+  <p id="confirm-text"></p>
+  <div class="toolbar">
+    <button type="button" class="danger" id="confirm-yes">Удалить</button>
+    <button type="button" class="secondary" id="confirm-no">Отмена</button>
+  </div>
+</dialog>
+<script src="js/model.js"></script>
+<script src="js/store.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
