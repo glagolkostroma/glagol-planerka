@@ -1,7 +1,8 @@
-/* Снимок V4 пишется только в glagol-proto-v4. Ключ V3 допускается читать. */
+/* Хранилище V4: ключ glagol-proto-v4 + локальные вложения через IndexedDB. Ключ V3 только на чтение. */
 (function () {
   var V4_KEY = "glagol-proto-v4";
   var V3_KEY = "glagol-demo-v1";
+  var MAX_FILE_BYTES = 5 * 1024 * 1024;
   var model = window.Planerka.model;
 
   function blank() {
@@ -9,10 +10,20 @@
   }
 
   function applyCatalog(data) {
-    data.schemaVersion = 4;
+    var seed = blank();
+    data.schemaVersion = 5;
     data.tasks = Array.isArray(data.tasks) ? data.tasks.map(model.normalizeTask) : [];
     data.meetings = Array.isArray(data.meetings) ? data.meetings.map(model.normalizeMeeting) : [];
     data.records = Array.isArray(data.records) ? data.records.map(model.normalizeRecord) : [];
+    data.channels = Array.isArray(data.channels) && data.channels.length
+      ? data.channels.map(model.normalizeChannel)
+      : seed.channels;
+    data.publications = Array.isArray(data.publications)
+      ? data.publications.map(model.normalizePublication)
+      : seed.publications;
+    data.directionPassports = data.directionPassports && typeof data.directionPassports === "object"
+      ? Object.assign({}, seed.directionPassports, data.directionPassports)
+      : seed.directionPassports;
     return data;
   }
 
@@ -29,7 +40,7 @@
   }
 
   function save(data) {
-    data.schemaVersion = 4;
+    data.schemaVersion = 5;
     try {
       localStorage.setItem(V4_KEY, JSON.stringify(data));
     } catch (error) {
@@ -75,12 +86,92 @@
     return { data: next, incoming: incoming };
   }
 
+  function exportJson(data) {
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "planerka-v4-" + model.moscowToday() + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /* Локальное хранилище вложений IndexedDB — бинарные файлы НЕ пишутся в localStorage. */
+  var dbPromise = null;
+  function openFilesDb() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function (resolve, reject) {
+      if (!window.indexedDB) {
+        reject(new Error("IndexedDB недоступен в этом браузере."));
+        return;
+      }
+      var req = window.indexedDB.open("glagol-v4-files", 1);
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains("blobs")) db.createObjectStore("blobs", { keyPath: "id" });
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error || new Error("Ошибка открытия IndexedDB.")); };
+    });
+    return dbPromise;
+  }
+
+  function putFile(file) {
+    if (file.size > MAX_FILE_BYTES) {
+      return Promise.reject(new Error("Файл превышает локальный лимит 5 МБ."));
+    }
+    var id = "att_" + model.uid();
+    return openFilesDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction("blobs", "readwrite");
+        tx.objectStore("blobs").put({ id: id, blob: file, name: file.name, type: file.type, size: file.size });
+        tx.oncomplete = function () {
+          resolve({ id: id, name: file.name, type: file.type || "application/octet-stream", size: file.size, storedInIdb: true });
+        };
+        tx.onerror = function () { reject(tx.error || new Error("Не удалось сохранить файл локально.")); };
+      });
+    });
+  }
+
+  function getFile(id) {
+    return openFilesDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction("blobs", "readonly");
+        var req = tx.objectStore("blobs").get(id);
+        req.onsuccess = function () { resolve(req.result || null); };
+        req.onerror = function () { reject(req.error); };
+      });
+    });
+  }
+
+  function removeFile(id) {
+    return openFilesDb().then(function (db) {
+      return new Promise(function (resolve) {
+        var tx = db.transaction("blobs", "readwrite");
+        tx.objectStore("blobs").delete(id);
+        tx.oncomplete = function () { resolve(); };
+        tx.onerror = function () { resolve(); };
+      });
+    }).catch(function () {});
+  }
+
   window.Planerka.store = {
     V4_KEY: V4_KEY,
     V3_KEY: V3_KEY,
+    MAX_FILE_BYTES: MAX_FILE_BYTES,
     load: load,
     save: save,
     readV3: readV3,
-    importV3: importV3
+    importV3: importV3,
+    exportJson: exportJson
+  };
+
+  window.Planerka.files = {
+    put: putFile,
+    get: getFile,
+    remove: removeFile,
+    maxBytes: MAX_FILE_BYTES
   };
 })();

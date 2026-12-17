@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Планёрка — Глаголь</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -11,48 +12,61 @@
 <header class="topbar">
   <div class="brand">
     <span class="logo-plate"><img src="../assets/images/logo.webp" alt="Глаголь"></span>
-    <div>
-      <p class="eyebrow">Образовательный центр</p>
+    <div class="brand-text">
       <p class="product">Планёрка</p>
+      <p class="eyebrow">Центр «Глаголь»</p>
     </div>
   </div>
-  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Разделы</button>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Меню</button>
 </header>
 <div class="shell">
-  <div class="side" id="site-nav">
+  <aside class="side" id="site-nav">
     <div class="side-brand">
       <span class="logo-plate"><img src="../assets/images/logo.webp" alt="Глаголь"></span>
-      <p class="product">Планёрка</p>
-      <p class="side-note">Учебный прототип · V4</p>
+      <div class="side-meta">
+        <p class="product">Планёрка</p>
+        <p class="side-note">Глаголь · управление</p>
+      </div>
     </div>
     <nav id="nav-links" aria-label="Разделы"></nav>
-  </div>
+    <div class="side-foot">
+      <span class="demo-pill" title="Вымышленные данные, локальное хранение в этом браузере, без авторизации и синхронизации">Демо · локально</span>
+      <button type="button" class="side-util" data-action="export-json" title="Выгрузить резервную копию JSON">Экспорт JSON</button>
+    </div>
+  </aside>
   <main class="workspace" id="workspace">
-    <p class="note" id="demo-note"></p>
+    <div id="back-bar" class="back-bar" hidden></div>
     <header class="page-head">
-      <div>
+      <div class="page-title-wrap">
         <p class="eyebrow" id="crumb"></p>
         <h1 id="heading">Обзор</h1>
       </div>
-      <div class="toolbar" id="page-actions"></div>
+      <div class="toolbar head-actions" id="page-actions"></div>
     </header>
     <div id="view"></div>
-    <p class="foot" id="foot"></p>
+    <footer class="foot" id="foot"></footer>
   </main>
 </div>
-<dialog id="modal"></dialog>
-<dialog id="confirm" aria-labelledby="confirm-title">
-  <h2 id="confirm-title">Подтверждение</h2>
-  <p id="confirm-text"></p>
-  <div class="toolbar">
-    <button type="button" class="danger" id="confirm-yes">Удалить</button>
+<dialog id="modal" class="modal-dialog" aria-labelledby="modal-title"></dialog>
+<dialog id="confirm" class="confirm-dialog" aria-labelledby="confirm-title">
+  <div class="modal-head">
+    <h2 id="confirm-title">Подтверждение</h2>
+    <button type="button" class="icon-btn" id="confirm-close" aria-label="Закрыть">×</button>
+  </div>
+  <div class="modal-body">
+    <p id="confirm-text"></p>
+  </div>
+  <div class="modal-foot">
     <button type="button" class="secondary" id="confirm-no">Отмена</button>
+    <button type="button" class="danger" id="confirm-yes">Подтвердить</button>
   </div>
 </dialog>
+<div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 <script src="js/model.js"></script>
 <script src="js/store.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/calendar.js"></script>
+<script src="js/modals.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
